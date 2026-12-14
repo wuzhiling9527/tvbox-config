@@ -1,0 +1,39 @@
+{
+  "name": "my-tvbox",
+  "version": "1.0.0",
+  "wallpaper": "",
+  "sites": [
+    {
+      "key": "demo_replace_me",
+      "name": "示例点播（请替换成你自己的站点）",
+      "type": 1,
+      "api": "https://example.com/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "ext": {}
+    }
+  ],
+  "lives": [
+    {
+      "name": "公开直播源",
+      "type": 0,
+      "url": "https://iptv-org.github.io/iptv/countries/cn.m3u",
+      "epg": "https://epg.112114.xyz/pp.xml",
+      "playerType": 1,
+      "ua": "okhttp/3.15"
+    }
+  ],
+  "parses": [],
+  "flags": [
+    "youku",
+    "qq",
+    "iqiyi",
+    "qiyi",
+    "letv",
+    "sohu",
+    "mgtv",
+    "bilibili"
+  ],
+  "ads": []
+}
