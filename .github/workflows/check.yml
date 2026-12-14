@@ -1,0 +1,34 @@
+name: check-sources
+
+on:
+  schedule:
+    - cron: "0 10 * * *"   # 每天北京时间 18:00 跑一次
+  workflow_dispatch:        # 也支持在网页上手动点一下运行
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 巡检并更新配置
+        run: python check.py
+
+      - name: 提交变更
+        run: |
+          git config user.name  "tvbox-bot"
+          git config user.email "tvbox-bot@users.noreply.github.com"
+          if git diff --quiet config.json; then
+            echo "配置无变化，跳过提交"
+          else
+            git add config.json
+            git commit -m "chore: 自动巡检 $(date -u +'%Y-%m-%d %H:%M UTC')"
+            git push
+          fi
